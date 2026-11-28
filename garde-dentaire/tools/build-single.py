@@ -15,5 +15,8 @@ def inline(m):
     return "<script>\n" + js.replace("</script", "<\\/script") + "\n</script>"
 html = re.sub(r'<script src="(js/[^"]+)"></script>', inline, html)
 for p, d in assets.items(): html = html.replace(f'"{p}"', f'"{d}"')
+if "--artifact" in sys.argv:  # sans squelette doctype/html/head/body
+    html = re.sub(r"<!doctype html>|</?html[^>]*>|</?head>|</?body>", "", html, flags=re.I)
+    html = re.sub(r'\s*<meta (charset|name="viewport")[^>]*>', "", html)
 pathlib.Path(sys.argv[1]).write_text(html, encoding="utf-8")
 print("ok", len(html) // 1024, "Ko")

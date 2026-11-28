@@ -25,6 +25,17 @@
   const idsFor = (period) => [...new Set(period.flatMap((d) => D.byDate[d] || []))];
   const upcoming = (n) => Dates.periodsAround(Dates.today(), D.holidays).slice(0, n);
 
+  /* Confirmation dans la page (les boîtes natives du navigateur sont bloquées dans certains cadres). */
+  function ask(message, okLabel = "Confirmer") {
+    return new Promise((resolve) => {
+      const dlg = document.createElement("dialog");
+      dlg.innerHTML = `<form method="dialog"><p style="margin:0 0 12px;font-weight:600">${esc(message)}</p><div class="dialog-actions"><button value="no" class="btn btn-outline">Annuler</button><button value="yes" class="btn btn-danger">${esc(okLabel)}</button></div></form>`;
+      document.body.appendChild(dlg);
+      dlg.addEventListener("close", () => { resolve(dlg.returnValue === "yes"); dlg.remove(); });
+      dlg.showModal();
+    });
+  }
+
   /* ---------- Formulaire générique en boîte de dialogue ---------- */
   function openForm(title, fields, values = {}) {
     return new Promise((resolve) => {
@@ -246,7 +257,7 @@
       const o = await openForm("Modifier le dentiste", dentistFields, D.dentists.find((d) => d.id === b.dataset.edit)); if (o) { await Store.upsert("dentists", o); await refresh(); }
     }));
     view().querySelectorAll("[data-del]").forEach((b) => (b.onclick = async () => {
-      if (!confirm("Supprimer ce dentiste ? Ses gardes passées resteront sans nom. Préférez « Inactif » si possible.")) return;
+      if (!(await ask("Supprimer ce dentiste ? Ses gardes passées resteront sans nom. Préférez « Inactif » si possible."))) return;
       await Store.remove("dentists", b.dataset.del); await refresh();
     }));
   }
@@ -282,7 +293,7 @@
     view().querySelectorAll("[data-edit]").forEach((b) => (b.onclick = async () => {
       const o = await openForm("Modifier le sponsor", sponsorFields, D.sponsors.find((s) => s.id === b.dataset.edit)); if (o) { await Store.upsert("sponsors", o); await refresh(); }
     }));
-    view().querySelectorAll("[data-del]").forEach((b) => (b.onclick = async () => { if (confirm("Supprimer ce sponsor ?")) { await Store.remove("sponsors", b.dataset.del); await refresh(); } }));
+    view().querySelectorAll("[data-del]").forEach((b) => (b.onclick = async () => { if ((await ask("Supprimer ce sponsor ?"))) { await Store.remove("sponsors", b.dataset.del); await refresh(); } }));
   }
 
   /* ---------- Messages ---------- */
@@ -304,7 +315,7 @@
       const [t, id] = b.dataset.toggle.split(":"); const x = D[t].find((y) => y.id === id);
       x.status = x.status === "traité" ? "nouveau" : "traité"; await Store.upsert(t, x); await refresh();
     }));
-    view().querySelectorAll("[data-del]").forEach((b) => (b.onclick = async () => { if (!confirm("Supprimer ce message ?")) return; const [t, id] = b.dataset.del.split(":"); await Store.remove(t, id); await refresh(); }));
+    view().querySelectorAll("[data-del]").forEach((b) => (b.onclick = async () => { if (!(await ask("Supprimer ce message ?"))) return; const [t, id] = b.dataset.del.split(":"); await Store.remove(t, id); await refresh(); }));
   }
 
   /* ---------- Liste de l'Ordre ---------- */
@@ -347,7 +358,7 @@
     const save = async (o, old) => { if (old && old.id !== o.date) await Store.remove("holidays", old.id); o.id = o.date; await Store.upsert("holidays", o); await refresh(); };
     $("#addH").onclick = async () => { const o = await openForm("Nouveau jour férié", f); if (o) await save(o); };
     view().querySelectorAll("[data-edit]").forEach((b) => (b.onclick = async () => { const old = D.holidays.find((h) => h.id === b.dataset.edit); const o = await openForm("Modifier", f, { ...old }); if (o) await save(o, old); }));
-    view().querySelectorAll("[data-del]").forEach((b) => (b.onclick = async () => { if (confirm("Supprimer ?")) { await Store.remove("holidays", b.dataset.del); await refresh(); } }));
+    view().querySelectorAll("[data-del]").forEach((b) => (b.onclick = async () => { if ((await ask("Supprimer ?"))) { await Store.remove("holidays", b.dataset.del); await refresh(); } }));
   }
 
   /* ---------- Paramètres ---------- */
@@ -378,10 +389,10 @@
     };
     $("#exp").onclick = async () => download(`sauvegarde-garde-${Dates.today()}.json`, JSON.stringify(await Store.exportAll(), null, 1), "application/json");
     $("#imp").onchange = async (e) => {
-      const f = e.target.files[0]; if (!f || !confirm("Remplacer toutes les données par cette sauvegarde ?")) return;
+      const f = e.target.files[0]; if (!f || !(await ask("Remplacer toutes les données par cette sauvegarde ?"))) return;
       try { await Store.importAll(JSON.parse(await f.text())); toast("Sauvegarde restaurée"); await refresh(); } catch (err) { toast("Fichier invalide"); }
     };
-    const r = $("#reset"); if (r) r.onclick = async () => { if (confirm("Revenir aux données de démonstration ?")) { await Store.resetDemo(); await refresh(); } };
+    const r = $("#reset"); if (r) r.onclick = async () => { if ((await ask("Revenir aux données de démonstration ?"))) { await Store.resetDemo(); await refresh(); } };
   }
 
   function download(name, content, type) {
