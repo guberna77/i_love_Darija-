@@ -248,8 +248,8 @@
     const y = new Date().getFullYear();
     const count = (id) => Object.entries(D.byDate).filter(([d, ids]) => d.startsWith(String(y)) && ids.includes(id)).length;
     view().innerHTML = `<section class="card"><div class="row"><h2 class="grow" style="margin:0">Dentistes volontaires</h2><button class="btn btn-primary" id="addD">+ Ajouter</button></div>
-      <div class="scroll"><table class="table"><thead><tr><th>Nom</th><th>Ville</th><th>Cabinet</th><th>Jours ${y}</th><th>Statut</th><th></th></tr></thead><tbody>
-      ${D.dentists.map((d) => `<tr><td><b>${esc(d.name)}</b><br><small class="muted">${esc(d.address)}</small></td><td>${esc(d.city)}</td><td>${esc(Poster.fmtPhone(d.phone))}</td><td>${count(d.id)}</td><td>${d.active !== false ? "Actif" : "<span class='muted'>Inactif</span>"}</td>
+      <div class="scroll"><table class="table stack"><thead><tr><th>Nom</th><th>Ville</th><th>Cabinet</th><th>Jours ${y}</th><th>Statut</th><th></th></tr></thead><tbody>
+      ${D.dentists.map((d) => `<tr><td><b>${esc(d.name)}</b><br><small class="muted">${esc(d.address)}</small></td><td data-label="Ville">${esc(d.city)}</td><td data-label="Cabinet">${esc(Poster.fmtPhone(d.phone))}</td><td data-label="Jours de garde ${y}">${count(d.id)}</td><td data-label="Statut">${d.active !== false ? "Actif" : "<span class='muted'>Inactif</span>"}</td>
       <td class="row"><button class="btn btn-sm btn-outline" data-edit="${d.id}">Modifier</button><button class="btn btn-sm btn-danger" data-del="${d.id}">Supprimer</button></td></tr>`).join("")}
       </tbody></table></div></section>`;
     $("#addD").onclick = async () => { const o = await openForm("Nouveau dentiste", dentistFields); if (o) { await Store.upsert("dentists", o); await refresh(); } };
@@ -353,7 +353,7 @@
     const f = [{ name: "date", label: "Date", type: "date", required: true }, { name: "label", label: "Nom", required: true }, { name: "confirmed", label: "Date confirmée", type: "checkbox", default: true }];
     view().innerHTML = `<section class="card"><div class="row"><h2 class="grow" style="margin:0">Jours fériés</h2><button class="btn btn-primary" id="addH">+ Ajouter</button></div>
       <p class="muted">Les fêtes religieuses dépendent de l'observation du croissant lunaire : les dates « estimées » sont à confirmer dès l'annonce officielle. Un jour férié devient automatiquement un jour de garde.</p>
-      <div class="scroll"><table class="table"><tbody>${D.holidays.map((h) => `<tr><td>${esc(Dates.formatDay(h.date, "fr"))} ${h.date.slice(0, 4)}</td><td>${esc(h.label)}</td><td>${h.confirmed ? "" : "<span class='pill'>À confirmer</span>"}</td>
+      <div class="scroll"><table class="table stack"><tbody>${D.holidays.map((h) => `<tr><td>${esc(Dates.formatDay(h.date, "fr"))} ${h.date.slice(0, 4)}</td><td>${esc(h.label)}</td><td>${h.confirmed ? "" : "<span class='pill'>À confirmer</span>"}</td>
       <td class="row"><button class="btn btn-sm btn-outline" data-edit="${h.id}">Modifier</button><button class="btn btn-sm btn-danger" data-del="${h.id}">Supprimer</button></td></tr>`).join("")}</tbody></table></div></section>`;
     const save = async (o, old) => { if (old && old.id !== o.date) await Store.remove("holidays", old.id); o.id = o.date; await Store.upsert("holidays", o); await refresh(); };
     $("#addH").onclick = async () => { const o = await openForm("Nouveau jour férié", f); if (o) await save(o); };

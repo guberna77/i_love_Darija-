@@ -228,3 +228,12 @@ form .ph-btn { font-size: 1rem; letter-spacing: .04em; padding: 14px 22px; justi
 .sponsor-tag { border-color: var(--gold); color: var(--gold-ink); }
 @media (max-width: 420px) { .ph-hero-in { grid-template-columns: minmax(0, 1fr) 40%; gap: 12px; padding-top: 32px; } .ph-btn { font-size: 1.25rem; padding: 16px 20px; } }
 @media (prefers-reduced-motion: reduce) { .ph-status.live::before { animation: none; } #sponsorLink { transition: none; } }
+#view { min-width: 0; }
+@media (max-width: 640px) {
+  .table.stack, .table.stack tbody, .table.stack tr, .table.stack td { display: block; width: 100%; }
+  .table.stack thead { display: none; }
+  .table.stack tr { border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .table.stack td { border: 0; padding: 3px 0; }
+  .table.stack td.row { display: flex; padding-top: 8px; }
+  .table.stack td[data-label]::before { content: attr(data-label) " : "; color: var(--muted); }
+}
