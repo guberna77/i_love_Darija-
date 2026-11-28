@@ -40,27 +40,28 @@
     const { period, status, rest } = heroPeriod();
     const lbl = $("#heroLabel");
     lbl.textContent = t(status); lbl.classList.toggle("live", status === "now");
-    $("#heroWhen").textContent = period ? Dates.formatPeriod(period, lang) : "";
+    $("#heroWhen").textContent = period ? Dates.formatPeriodLong(period, lang) : "";
     const ds = period ? dentistsFor(period) : [];
+    const PHONE = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2.2 1.4a11 11 0 0 0 6.8 6.8L16 14l4 1.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4z"/></svg>`;
+    const PIN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>`;
     $("#heroDentists").innerHTML = ds.length ? ds.map((d) => {
       const addr = `${d.address}${d.city ? ", " + d.city : ""}`;
       const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr + ", Maroc");
       const name = lang === "ar" && d.nameAr ? d.nameAr : d.name;
       const sub = lang === "ar" && d.nameAr ? d.name : d.nameAr;
-      return `<article class="dentist">
-        <h3>${esc(name)}</h3>${sub ? `<div class="ar-name">${esc(sub)}</div>` : ""}
-        <p>${esc(addr)}</p>
-        <div class="actions">
-          ${d.phone ? `<a class="btn btn-light" href="${tel(d.phone)}"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>${t("callCabinet")}</a>` : ""}
-          <a class="btn btn-ghost" href="${maps}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>${t("route")}</a>
-          <button class="btn btn-ghost" type="button" data-share><svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z"/></svg>${t("share")}</button>
-        </div></article>`;
-    }).join("") : `<div class="empty-garde">${esc(t("noGarde"))}</div>`;
+      return `<section class="ph-block">
+        <p class="ph-label">${esc(t("cabinet"))}</p>
+        <h2 class="ph-name" dir="auto">${esc(name)}</h2>${sub ? `<p class="ph-sub">${esc(sub)}</p>` : ""}
+        <div class="ph-addr">${PIN}<div><p dir="auto">${esc(addr)}</p>
+          <p class="ph-links"><a href="${maps}" target="_blank" rel="noopener">${esc(t("routeLong"))}</a><button type="button" class="ph-linkbtn" data-share>${esc(t("share"))}</button></p></div></div>
+        ${d.phone ? `<a class="ph-btn ph-btn-dark" href="${tel(d.phone)}">${PHONE}<span class="num">${esc(Poster.fmtPhone(d.phone))}</span></a>` : ""}
+      </section>`;
+    }).join("") : `<section class="ph-block"><p class="ph-label">${esc(t("cabinet"))}</p><p class="ph-empty">${esc(t("noGarde"))}</p></section>`;
     $("#heroDentists").querySelectorAll("[data-share]").forEach((b) => b.addEventListener("click", () => share(period, ds)));
 
     $("#upcoming").innerHTML = rest.slice(0, 8).map((p) => {
       const names = dentistsFor(p).map((d) => (lang === "ar" && d.nameAr ? d.nameAr : d.name) + (d.city ? ` (${d.city})` : "")).join(", ");
-      return `<li><span class="d">${esc(Dates.formatPeriod(p, lang))}</span><span class="n">${esc(names || "—")}</span></li>`;
+      return `<li><span class="d">${esc(Dates.formatPeriodLong(p, lang))}</span><span class="n" dir="auto">${esc(names || "—")}</span></li>`;
     }).join("");
   }
 
@@ -114,12 +115,14 @@
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.querySelectorAll("#public [data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
     document.querySelectorAll("#public [data-tp]").forEach((el) => { el.placeholder = t(el.dataset.tp); });
-    $("#langBtn").textContent = lang === "ar" ? "Français" : "العربية";
+    document.querySelectorAll(".seg button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
     const s = data.settings;
     $("#emergencyNum").textContent = Poster.fmtPhone(s.emergencyPhone);
     $("#callEmergency").href = tel(s.emergencyPhone);
-    $("#hoursTxt").textContent = lang === "ar" ? s.hoursAr : s.hoursFr;
-    $("#zoneTxt").textContent = lang === "ar" ? s.zoneAr : s.zoneFr;
+    const fromTo = t("fromTo").replace("{a}", s.startHour).replace("{b}", s.endHour);
+    $("#heroHours").textContent = lang === "ar" ? `${s.startHour}h – ${s.endHour}h` : `${s.startHour} h – ${s.endHour} h`;
+    $("#hoursBig").textContent = fromTo;
+    $("#hoursDays").textContent = (lang === "ar" ? s.daysAr : s.daysFr) || t("daysDefault");
     $("#fbLink").href = "https://" + s.facebook.replace(/^https?:\/\//, "");
     $("#igLink").href = "https://instagram.com/" + s.instagram.replace("@", "");
     renderHero(); renderAdvice(); renderVerify(); startSponsors();
@@ -145,7 +148,7 @@
     data = await loadData();
     if (!bound) {
       bound = true;
-      $("#langBtn").addEventListener("click", () => { lang = lang === "fr" ? "ar" : "fr"; try { localStorage.setItem("garde-lang", lang); } catch (e) {} applyLang(); });
+      document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; try { localStorage.setItem("garde-lang", lang); } catch (e) {} applyLang(); }));
       document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { adviceTab = b.dataset.tab; renderAdvice(); }));
       $("#verifyInput").addEventListener("input", renderVerify);
       bindForm($("#reportForm"), "reports", (o) => o);

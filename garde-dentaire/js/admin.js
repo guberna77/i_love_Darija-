@@ -368,6 +368,8 @@
       <label><span>Numéro d'urgence du syndicat</span><input name="emergencyPhone" value="${esc(s.emergencyPhone)}"></label>
       <label><span>Nombre de dentistes par garde (par défaut)</span><input name="perGarde" type="number" min="1" max="6" value="${esc(s.perGarde)}"></label>
       <div class="row"><label class="grow"><span>Début (heure)</span><input name="startHour" type="number" min="0" max="23" value="${esc(s.startHour)}"></label><label class="grow"><span>Fin (heure)</span><input name="endHour" type="number" min="1" max="24" value="${esc(s.endHour)}"></label></div>
+      <label><span>Jours de garde (français, page publique)</span><input name="daysFr" value="${esc(s.daysFr || "")}"></label>
+      <label><span>Jours de garde (arabe, page publique)</span><input name="daysAr" dir="rtl" value="${esc(s.daysAr || "")}"></label>
       <label><span>Horaires (français)</span><input name="hoursFr" value="${esc(s.hoursFr)}"></label>
       <label><span>Horaires (arabe)</span><input name="hoursAr" dir="rtl" value="${esc(s.hoursAr)}"></label>
       <label><span>Zone couverte (français)</span><input name="zoneFr" value="${esc(s.zoneFr)}"></label>

@@ -4,7 +4,7 @@ import base64, re, sys, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 html = (root / "index.html").read_text(encoding="utf-8")
 b64 = lambda p: "data:image/png;base64," + base64.b64encode((root / p).read_bytes()).decode()
-assets = {p: b64(p) for p in ["assets/logo-blanc.png", "assets/symbole-blanc.png", "assets/icone-512.png"]}
+assets = {p: b64(p) for p in ["assets/logo-blanc.png", "assets/logo-couleur.png", "assets/symbole-blanc.png", "assets/icone-512.png"]}
 html = html.replace('<link rel="stylesheet" href="css/style.css">', "<style>\n" + (root / "css/style.css").read_text(encoding="utf-8") + "\n</style>")
 html = re.sub(r'\s*<link rel="manifest"[^>]*>', "", html)
 html = re.sub(r'\s*<script src="https://cdn[^"]*supabase[^"]*"></script>', "", html)

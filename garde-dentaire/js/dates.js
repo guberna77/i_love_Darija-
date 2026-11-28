@@ -62,11 +62,28 @@
     return ds.length === 2 ? `${a}${and}${b}` : `${a} ${lang === "ar" ? "إلى" : "au"} ${b}`;
   }
 
+  /* "Samedi 28 et dimanche 29 novembre 2026" / "السبت 28 والأحد 29 نونبر 2026" */
+  function formatPeriodLong(p, lang) {
+    const ar = lang === "ar";
+    const M = ar ? MONTHS_AR : MONTHS_FR, D = ar ? DAYS_AR : DAYS_FR;
+    const ds = p.map(parse);
+    const sameMonth = ds.every((d) => d.getMonth() === ds[0].getMonth() && d.getFullYear() === ds[0].getFullYear());
+    const parts = ds.map((d, i) => {
+      let x = `${D[d.getDay()]} ${d.getDate() === 1 && !ar ? "1er" : d.getDate()}`;
+      if (!sameMonth) x += ` ${M[d.getMonth()]}`;
+      return x;
+    });
+    let txt = parts.length === 1 ? parts[0] : parts.slice(0, -1).join(", ") + (ar ? " و" : " et ") + parts[parts.length - 1];
+    const last = ds[ds.length - 1];
+    txt += sameMonth ? ` ${M[last.getMonth()]} ${last.getFullYear()}` : ` ${last.getFullYear()}`;
+    return ar ? txt : txt.charAt(0).toUpperCase() + txt.slice(1);
+  }
+
   function formatDay(s, lang) {
     const d = parse(s);
     const D = lang === "ar" ? DAYS_AR : DAYS_FR, M = lang === "ar" ? MONTHS_AR : MONTHS_FR;
     return `${D[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]}`;
   }
 
-  window.Dates = { iso, parse, addDays, today, gardeDays, periods, periodsAround, formatPeriod, formatDay, MONTHS_FR, MONTHS_AR, DAYS_FR };
+  window.Dates = { iso, parse, addDays, today, gardeDays, periods, periodsAround, formatPeriod, formatPeriodLong, formatDay, MONTHS_FR, MONTHS_AR, DAYS_FR };
 })();

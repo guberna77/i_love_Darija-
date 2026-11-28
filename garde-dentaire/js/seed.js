@@ -6,6 +6,8 @@ window.SEED = {
     emergencyPhone: "0608111211",
     hoursFr: "Samedi, dimanche et jours fériés de 10h à 17h",
     hoursAr: "السبت، الأحد والعطل من 10h إلى 17h",
+    daysFr: "Samedi, dimanche et jours fériés",
+    daysAr: "السبت والأحد وأيام العطل",
     startHour: 10,
     endHour: 17,
     zoneFr: "Agadir, Inezgane et Ben Sergao",

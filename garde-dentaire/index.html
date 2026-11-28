@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Dentiste de garde Souss</title>
   <meta name="description" content="Dentiste de garde à Agadir, Inezgane et Ben Sergao — samedi, dimanche et jours fériés. Syndicat des Médecins Dentistes du Souss.">
-  <meta name="theme-color" content="#38249a">
+  <meta name="theme-color" content="#14241f">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icone-512.png">
   <link rel="apple-touch-icon" href="assets/icone-512.png">
@@ -13,88 +13,120 @@
   <meta property="og:description" content="Qui est le dentiste de garde ce week-end ? Appel direct, itinéraire, conseils.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <!-- ================= PAGE PUBLIQUE ================= -->
   <div id="public">
-    <header class="top">
-      <img class="top-logo" src="assets/logo-blanc.png" alt="Syndicat des Médecins Dentistes du Souss">
-      <button class="lang" id="langBtn" type="button">العربية</button>
+    <header class="ph-top">
+      <img class="ph-logo" src="assets/logo-couleur.png" alt="Syndicat des Médecins Dentistes du Souss">
+      <div class="seg" role="group" aria-label="Langue">
+        <button type="button" data-lang="fr" lang="fr">FR</button>
+        <button type="button" data-lang="ar" lang="ar">العربية</button>
+      </div>
     </header>
 
-    <main class="wrap">
-      <section class="hero" aria-live="polite">
-        <p class="eyebrow" id="heroLabel"></p>
-        <h1 id="heroTitle" data-t="title"></h1>
-        <p class="when" id="heroWhen"></p>
-        <div id="heroDentists"></div>
-        <a class="btn btn-emergency" id="callEmergency" href="#">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-          <span><small data-t="emergencyLine"></small><strong id="emergencyNum"></strong></span>
+    <section class="ph-hero" aria-live="polite">
+      <div class="ph-hero-in">
+        <div class="ph-hero-txt">
+          <p class="ph-eyebrow"><span aria-hidden="true">—</span> <span data-t="region"></span></p>
+          <h1><span data-t="h1a"></span> <em data-t="h1b"></em></h1>
+          <p class="ph-when" id="heroWhen"></p>
+          <p class="ph-clock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span id="heroHours"></span></p>
+          <p class="ph-status" id="heroLabel"></p>
+        </div>
+        <figure class="ph-badge" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs><radialGradient id="glow" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#23413a"/><stop offset="1" stop-color="#14241f" stop-opacity="0"/></radialGradient></defs>
+            <rect width="200" height="200" fill="url(#glow)"/>
+            <path d="M62 38c-22 0-36 16-36 40 0 18 8 30 14 44 6 16 8 46 22 46 12 0 12-34 22-34h32c10 0 10 34 22 34 14 0 16-30 22-46 6-14 14-26 14-44 0-24-14-40-36-40-14 0-22 8-32 8s-18-8-30-8z" transform="translate(0 -6)" fill="#f3eadb" stroke="#c9a96a" stroke-width="4"/>
+            <path d="M52 52c6-6 14-8 22-6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+            <circle cx="140" cy="62" r="26" fill="#9b2335" stroke="#f3eadb" stroke-width="5"/>
+            <path d="M134 46h12v10h10v12h-10v10h-12V68h-10V56h10z" fill="#f3eadb"/>
+          </svg>
+          <figcaption data-t="badge"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <main class="ph-main">
+      <div id="heroDentists"></div>
+
+      <section class="ph-block">
+        <p class="ph-label" data-t="lineLabel"></p>
+        <h2 class="ph-h2" data-t="lineTitle"></h2>
+        <a class="ph-btn ph-btn-outline" id="callEmergency" href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2.2 1.4a11 11 0 0 0 6.8 6.8L16 14l4 1.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4z"/></svg>
+          <span id="emergencyNum" class="num"></span>
         </a>
-        <dl class="facts">
-          <div><dt data-t="hoursLabel"></dt><dd id="hoursTxt"></dd></div>
-          <div><dt data-t="zoneLabel"></dt><dd id="zoneTxt"></dd></div>
-        </dl>
-        <p class="vital" data-t="vital"></p>
       </section>
 
-      <section class="card">
-        <h2 data-t="upcoming"></h2>
-        <ol class="upcoming" id="upcoming"></ol>
+      <section class="ph-block">
+        <p class="ph-hours" id="hoursBig"></p>
+        <p id="hoursDays"></p>
+        <p class="ph-note" data-t="vital"></p>
       </section>
 
-      <section class="card">
-        <div class="tabs" role="tablist">
+      <section class="ph-block">
+        <p class="ph-label" data-t="upcomingLabel"></p>
+        <h2 class="ph-h2" data-t="upcoming"></h2>
+        <ol class="ph-upcoming" id="upcoming"></ol>
+      </section>
+
+      <section class="ph-block">
+        <p class="ph-label" data-t="adviceLabel"></p>
+        <div class="ph-tabs" role="tablist">
           <button role="tab" class="tab on" data-tab="advice" data-t="tabsAdvice"></button>
           <button role="tab" class="tab" data-tab="hygiene" data-t="tabsHygiene"></button>
           <button role="tab" class="tab" data-tab="charlatans" data-t="tabsCharlatans"></button>
         </div>
-        <div id="adviceList" class="advice"></div>
+        <div id="adviceList" class="ph-advice"></div>
       </section>
 
-      <section class="card" id="verify">
-        <h2 data-t="verifyTitle"></h2>
-        <p class="muted" data-t="verifyIntro"></p>
+      <section class="ph-block" id="verify">
+        <p class="ph-label" data-t="verifyLabel"></p>
+        <h2 class="ph-h2" data-t="verifyTitle"></h2>
+        <p class="ph-muted" data-t="verifyIntro"></p>
         <input id="verifyInput" type="search" autocomplete="off" data-tp="verifyPlaceholder">
-        <ul id="verifyResults" class="results"></ul>
-        <p class="tiny muted" data-t="verifyNote"></p>
+        <ul id="verifyResults" class="ph-results"></ul>
+        <p class="ph-small" data-t="verifyNote"></p>
       </section>
 
-      <section class="card">
-        <h2 data-t="reportTitle"></h2>
-        <p class="muted" data-t="reportIntro"></p>
+      <section class="ph-block">
+        <p class="ph-label" data-t="reportLabel"></p>
+        <h2 class="ph-h2" data-t="reportTitle"></h2>
+        <p class="ph-muted" data-t="reportIntro"></p>
         <form id="reportForm" class="form">
-          <label><span data-t="reportWho"></span><input name="who" required></label>
-          <label><span data-t="reportWhere"></span><input name="where" required></label>
-          <label><span data-t="reportWhat"></span><textarea name="what" rows="3" required></textarea></label>
-          <label><span data-t="reportContact"></span><input name="contact" type="tel"></label>
-          <button class="btn btn-primary" data-t="send"></button>
+          <label><span data-t="reportWho"></span><input id="rWho" name="who" required></label>
+          <label><span data-t="reportWhere"></span><input id="rWhere" name="where" required></label>
+          <label><span data-t="reportWhat"></span><textarea id="rWhat" name="what" rows="3" required></textarea></label>
+          <label><span data-t="reportContact"></span><input id="rContact" name="contact" type="tel"></label>
+          <button class="ph-btn ph-btn-dark" data-t="send"></button>
           <p class="form-msg" role="status"></p>
         </form>
       </section>
 
-      <section class="card">
-        <h2 data-t="volunteerTitle"></h2>
-        <p class="muted" data-t="volunteerIntro"></p>
+      <section class="ph-block">
+        <p class="ph-label" data-t="volunteerLabel"></p>
+        <h2 class="ph-h2" data-t="volunteerTitle"></h2>
+        <p class="ph-muted" data-t="volunteerIntro"></p>
         <form id="volunteerForm" class="form">
-          <label><span data-t="vName"></span><input name="name" required></label>
-          <label><span data-t="vPhone"></span><input name="phone" type="tel" required></label>
-          <label><span data-t="vDates"></span><input name="dates" required></label>
-          <label><span data-t="vMsg"></span><textarea name="message" rows="2"></textarea></label>
-          <button class="btn btn-primary" data-t="send"></button>
+          <label><span data-t="vName"></span><input id="vName" name="name" required></label>
+          <label><span data-t="vPhone"></span><input id="vPhone" name="phone" type="tel" required></label>
+          <label><span data-t="vDates"></span><input id="vDates" name="dates" required></label>
+          <label><span data-t="vMsg"></span><textarea id="vMsg" name="message" rows="2"></textarea></label>
+          <button class="ph-btn ph-btn-dark" data-t="send"></button>
           <p class="form-msg" role="status"></p>
         </form>
       </section>
-
-      <footer class="foot">
-        <p class="tiny muted" data-t="install"></p>
-        <p><span data-t="syndicate"></span> · <a id="fbLink" target="_blank" rel="noopener">Facebook</a> · <a id="igLink" target="_blank" rel="noopener">Instagram</a></p>
-        <p><a href="#admin" class="muted" data-t="admin"></a></p>
-      </footer>
     </main>
+
+    <footer class="ph-foot">
+      <p class="ph-foot-name" data-t="syndicateFull"></p>
+      <p class="ph-foot-links"><a id="fbLink" target="_blank" rel="noopener">Facebook</a><a id="igLink" target="_blank" rel="noopener">Instagram</a><a href="#admin" data-t="admin"></a></p>
+      <p class="ph-small" data-t="install"></p>
+    </footer>
 
     <aside class="sponsor-bar" id="sponsorBar" hidden>
       <span class="sponsor-tag" data-t="sponsor"></span>
