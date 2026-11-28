@@ -374,6 +374,7 @@
       <label><span>Zone couverte (arabe)</span><input name="zoneAr" dir="rtl" value="${esc(s.zoneAr)}"></label>
       <label><span>Facebook</span><input name="facebook" value="${esc(s.facebook)}"></label>
       <label><span>Instagram</span><input name="instagram" value="${esc(s.instagram)}"></label>
+      <label><span>Adresse du site (affichée sur l'affiche WhatsApp)</span><input name="siteUrl" value="${esc(s.siteUrl || "")}" placeholder="garde-dentaire-souss.ma"></label>
       ${demo ? `<label><span>Code d'accès (démo)</span><input name="adminPin" value="${esc(s.adminPin)}"></label>` : ""}
       <button class="btn btn-primary">Enregistrer</button></form></section>
       <section class="card form"><h2>Sauvegarde</h2>

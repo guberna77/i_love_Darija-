@@ -50,5 +50,6 @@ insert into settings (id, data) values ('main', '{
   "zoneAr": "أكادير، إنزكان وبنسركاو",
   "perGarde": 1,
   "facebook": "www.facebook.com/smdsagadir",
-  "instagram": "@smdsagadir"
+  "instagram": "@smdsagadir",
+  "siteUrl": "garde-dentaire-souss.ma"
 }') on conflict (id) do nothing;

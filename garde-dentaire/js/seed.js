@@ -13,6 +13,7 @@ window.SEED = {
     perGarde: 1,
     facebook: "www.facebook.com/smdsagadir",
     instagram: "@smdsagadir",
+    siteUrl: "garde-dentaire-souss.ma",
     adminPin: "1234",
   },
   dentists: [

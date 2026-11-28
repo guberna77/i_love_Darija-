@@ -60,15 +60,15 @@
     [[980, 120, 260], [80, H - 160, 220], [W - 60, H * 0.55, 140]].forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); });
     ctx.globalAlpha = 1;
 
-    let y = story ? 140 : 56;
+    let y = story ? 96 : 56;
     const logo = await loadImg(window.ASSETS.logo);
-    if (logo) { const lw = story ? 760 : 620, lh = lw * logo.height / logo.width; ctx.drawImage(logo, (W - lw) / 2, y, lw, lh); y += lh + (story ? 90 : 46); }
+    if (logo) { const lw = story ? 760 : 620, lh = lw * logo.height / logo.width; ctx.drawImage(logo, (W - lw) / 2, y, lw, lh); y += lh + (story ? 54 : 46); }
 
     text(ctx, "DENTISTE DE GARDE", W / 2, y + 60, { weight: 800, size: 84, color: C.white, maxW: W - 120 }); y += 60;
     text(ctx, "طبيب الأسنان المداوم", W / 2, y + 82, { weight: 800, size: 70, color: C.yellow, maxW: W - 120, rtl: true }); y += 82;
     text(ctx, s.hoursFr, W / 2, y + 50, { weight: 600, size: 30, color: "rgba(255,255,255,.9)", maxW: W - 140 }); y += 50;
     text(ctx, s.hoursAr, W / 2, y + 44, { weight: 600, size: 28, color: "rgba(255,255,255,.9)", maxW: W - 140, rtl: true }); y += 44;
-    text(ctx, `${s.zoneFr}  ·  ${s.zoneAr}`, W / 2, y + 42, { weight: 700, size: 26, color: C.yellow, maxW: W - 140 }); y += story ? 110 : 66;
+    text(ctx, `${s.zoneFr}  ·  ${s.zoneAr}`, W / 2, y + 42, { weight: 700, size: 26, color: C.yellow, maxW: W - 140 }); y += story ? 64 : 66;
 
     // Carte du dentiste
     const ds = data.dentists.length ? data.dentists : [null];
@@ -95,7 +95,7 @@
       }
       cy += perH;
     }
-    y += cardH + (story ? 80 : 34);
+    y += cardH + (story ? 44 : 34);
 
     // Numéro d'urgence
     const ph = 132;
@@ -104,9 +104,34 @@
     ctx.font = `800 70px ${FONT}`; const num = fmtPhone(s.emergencyPhone); const nw = ctx.measureText(num).width;
     phoneIcon(ctx, W / 2 - nw / 2 - 50, y + 60, 54, C.ink);
     text(ctx, num, W / 2 + 32, y + 112, { weight: 800, size: 70, color: C.ink });
+    y += ph;
+
+    // Format statut WhatsApp : un conseil de la semaine + l'adresse du site
+    if (story) {
+      const tip = TIPS[Math.floor(Dates.parse(data.period[0]).getTime() / 6048e5) % TIPS.length];
+      y += 40;
+      ctx.font = `600 32px ${FONT}`; const fr = wrap(ctx, tip[0], cw - 100).slice(0, 2);
+      ctx.font = `600 30px ${FONT}`; ctx.direction = "rtl"; const ar = wrap(ctx, tip[1], cw - 100).slice(0, 2); ctx.direction = "ltr";
+      const th = 74 + fr.length * 44 + 14 + ar.length * 44 + 22;
+      round(ctx, cx, y, cw, th, 32); ctx.fillStyle = "rgba(255,255,255,.12)"; ctx.fill();
+      ctx.strokeStyle = "rgba(255,210,63,.55)"; ctx.lineWidth = 2; ctx.stroke();
+      text(ctx, "CONSEIL DE LA SEMAINE  ·  نصيحة الأسبوع", W / 2, y + 52, { weight: 800, size: 28, color: C.yellow });
+      let ty = y + 74;
+      fr.forEach((l) => { ty += 44; text(ctx, l, W / 2, ty, { weight: 600, size: 32, color: C.white }); });
+      ty += 14;
+      ar.forEach((l) => { ty += 44; text(ctx, l, W / 2, ty, { weight: 600, size: 30, color: "rgba(255,255,255,.9)", rtl: true }); });
+      y += th + 30;
+
+      const site = (s.siteUrl || location.host).replace(/^https?:\/\//, "").replace(/\/$/, "");
+      text(ctx, "Toutes les gardes, conseils et vérification d'un dentiste :", W / 2, y + 30, { weight: 600, size: 26, color: "rgba(255,255,255,.85)", maxW: cw });
+      text(ctx, "جميع الحراسات، نصائح والتحقق من طبيب الأسنان:", W / 2, y + 68, { weight: 600, size: 26, color: "rgba(255,255,255,.85)", maxW: cw, rtl: true });
+      ctx.font = `800 46px ${FONT}`; const lw = Math.min(cw, ctx.measureText(site).width + 120);
+      round(ctx, (W - lw) / 2, y + 92, lw, 84, 42); ctx.fillStyle = C.white; ctx.fill();
+      text(ctx, site, W / 2, y + 150, { weight: 800, size: 46, color: C.brand, maxW: lw - 60 });
+    }
 
     // Pied : sponsors + réseaux
-    const foot = H - (story ? 120 : 34);
+    const foot = H - (story ? 76 : 34);
     const sp = (data.sponsors || []).slice(0, 4);
     if (sp.length) {
       const top = foot - 126;
@@ -124,6 +149,22 @@
     text(ctx, `${s.facebook}   ·   ${s.instagram}`, W / 2, foot, { weight: 600, size: 26, color: "rgba(255,255,255,.85)", maxW: W - 120 });
     return canvas;
   }
+
+  function wrap(ctx, str, maxW) {
+    const words = str.split(" "), lines = []; let line = "";
+    for (const w of words) { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+    if (line) lines.push(line); return lines;
+  }
+
+  /* Conseils courts, un par semaine (rotation automatique). */
+  const TIPS = [
+    ["Dent arrachée après un choc ? Gardez-la dans du lait et consultez dans l'heure.", "سن مقلوعة بعد صدمة؟ احتفظ بها في الحليب واستشر خلال ساعة."],
+    ["Joue gonflée ? Mettez du froid à l'extérieur, jamais de chaleur.", "خد منتفخ؟ ضع البرد من الخارج، ولا تستعمل الحرارة أبدا."],
+    ["Méfiez-vous des faux dentistes : vérifiez le nom sur notre site.", "احذر من أطباء الأسنان المزيفين: تحقق من الاسم على موقعنا."],
+    ["Mal de dents ? Ne posez jamais de comprimé sur la gencive.", "ألم في الأسنان؟ لا تضع أبدا قرصا على اللثة."],
+    ["Brossez-vous les dents 2 fois par jour, pendant 2 minutes.", "نظف أسنانك مرتين في اليوم لمدة دقيقتين."],
+    ["Une visite de contrôle par an, même sans douleur.", "زيارة مراقبة مرة في السنة، حتى بدون ألم."],
+  ];
 
   window.Poster = { render, fmtPhone };
 })();
