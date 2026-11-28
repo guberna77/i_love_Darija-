@@ -166,5 +166,57 @@
     ["Une visite de contrôle par an, même sans douleur.", "زيارة مراقبة مرة في السنة، حتى بدون ألم."],
   ];
 
-  window.Poster = { render, fmtPhone };
+  /* Affichette QR à coller en clinique / pharmacie (A6 à 300 dpi : 1240 × 1748). */
+  const G = { green: "#14241f", cream: "#f6f2ea", paper: "#fbf8f2", gold: "#b8955a", goldInk: "#7a5f33", ink: "#14241f", muted: "#5e5a50", red: "#9b2335" };
+  const SERIF = "Newsreader, Georgia, serif", SANS = "Inter, Cairo, Arial, sans-serif", AR = "Cairo, 'Noto Sans Arabic', Arial, sans-serif";
+  function ftext(ctx, str, x, y, font, color, maxW, rtl) {
+    let size = parseInt(font.match(/(\d+)px/)[1], 10);
+    const f = (sz) => font.replace(/\d+px/, sz + "px");
+    ctx.font = f(size);
+    while (ctx.measureText(str).width > maxW && size > 16) { size -= 2; ctx.font = f(size); }
+    ctx.fillStyle = color; ctx.textAlign = "center"; ctx.direction = rtl ? "rtl" : "ltr"; ctx.fillText(str, x, y); ctx.direction = "ltr";
+  }
+  async function renderSticker(canvas, { settings: s, url }) {
+    try { await Promise.all([document.fonts.load("400 80px Newsreader"), document.fonts.load("italic 400 80px Newsreader"), document.fonts.load("600 40px Inter"), document.fonts.load("700 40px Cairo", "طبيب")]); } catch (e) {}
+    const W = 1240, H = 1748; canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = G.cream; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = G.gold; ctx.lineWidth = 4; ctx.strokeRect(36, 36, W - 72, H - 72);
+
+    const logo = await loadImg(window.ASSETS.logoColor || "assets/logo-couleur.png");
+    if (logo) { const lw = 760, lh = lw * logo.height / logo.width; ctx.drawImage(logo, (W - lw) / 2, 96, lw, lh); }
+
+    ftext(ctx, "URGENCE DENTAIRE  ·  مستعجلات الأسنان", W / 2, 330, `700 34px ${SANS}`, G.goldInk, W - 200);
+    { // "Dentiste" + "de garde" (italique doré), centrés ensemble
+      ctx.font = `400 118px ${SERIF}`; const w1 = ctx.measureText("Dentiste ").width;
+      ctx.font = `italic 400 118px ${SERIF}`; const w2 = ctx.measureText("de garde").width;
+      const x0 = (W - w1 - w2) / 2; ctx.textAlign = "left";
+      ctx.font = `400 118px ${SERIF}`; ctx.fillStyle = G.ink; ctx.fillText("Dentiste ", x0, 450);
+      ctx.font = `italic 400 118px ${SERIF}`; ctx.fillStyle = G.gold; ctx.fillText("de garde", x0 + w1, 450);
+    }
+    ftext(ctx, "طبيب الأسنان المداوم", W / 2, 548, `700 74px ${AR}`, G.ink, W - 200, true);
+    ftext(ctx, `${s.daysFr || "Samedi, dimanche et jours fériés"} · ${s.startHour} h – ${s.endHour} h`, W / 2, 618, `500 34px ${SANS}`, G.muted, W - 200);
+
+    // Bloc QR
+    const box = 640, bx = (W - box) / 2, by = 668;
+    round(ctx, bx - 30, by - 30, box + 60, box + 60, 28); ctx.fillStyle = G.green; ctx.fill();
+    round(ctx, bx, by, box, box, 14); ctx.fillStyle = G.paper; ctx.fill();
+    if (window.qrcode) {
+      const qr = window.qrcode(0, "M"); qr.addData(url); qr.make();
+      const n = qr.getModuleCount(), quiet = 3, cell = Math.floor(box / (n + quiet * 2)), off = (box - cell * n) / 2;
+      ctx.fillStyle = G.ink;
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) ctx.fillRect(bx + off + c * cell, by + off + r * cell, cell, cell);
+    }
+
+    ftext(ctx, "Scannez pour savoir quel dentiste est de garde", W / 2, 1440, `600 40px ${SANS}`, G.ink, W - 180);
+    ftext(ctx, "امسح الرمز لمعرفة طبيب الأسنان المداوم", W / 2, 1500, `700 40px ${AR}`, G.ink, W - 180, true);
+    const site = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+    ftext(ctx, site, W / 2, 1572, `600 38px ${SANS}`, G.goldInk, W - 200);
+
+    round(ctx, 170, 1606, W - 340, 84, 42); ctx.fillStyle = G.green; ctx.fill();
+    ftext(ctx, `Allô dentiste  ${fmtPhone(s.emergencyPhone)}`, W / 2, 1662, `700 40px ${SANS}`, G.cream, W - 420);
+    return canvas;
+  }
+
+  window.Poster = { render, renderSticker, fmtPhone };
 })();

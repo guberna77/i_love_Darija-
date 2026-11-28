@@ -11,7 +11,7 @@ html = re.sub(r'\s*<script src="https://cdn[^"]*supabase[^"]*"></script>', "", h
 def inline(m):
     js = (root / m.group(1)).read_text(encoding="utf-8")
     if m.group(1) == "js/poster.js":
-        js = 'window.ASSETS={logo:"%s",symbol:"%s"};\n' % (assets["assets/logo-blanc.png"], assets["assets/symbole-blanc.png"]) + js
+        js = 'window.ASSETS={logo:"%s",symbol:"%s",logoColor:"%s"};\n' % (assets["assets/logo-blanc.png"], assets["assets/symbole-blanc.png"], assets["assets/logo-couleur.png"]) + js
     return "<script>\n" + js.replace("</script", "<\\/script") + "\n</script>"
 html = re.sub(r'<script src="(js/[^"]+)"></script>', inline, html)
 for p, d in assets.items(): html = html.replace(f'"{p}"', f'"{d}"')

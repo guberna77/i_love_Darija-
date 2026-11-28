@@ -17,6 +17,7 @@ Application web du **Syndicat des Médecins Dentistes du Souss** pour gérer et 
 - Tableau de bord : garde en cours, périodes sans dentiste, nouveaux messages
 - Planning annuel : un ou plusieurs dentistes par garde (bouton « +1 »), choix par jour, permutation en un clic, export Excel, impression, rappel WhatsApp prérempli au dentiste
 - **Affiche automatique** au format publication (4:5) ou statut / story (9:16), à partager directement vers WhatsApp, Facebook ou Instagram, avec un texte de publication prêt à copier
+- **Affichette QR** à imprimer (A6) et à distribuer aux cliniques et aux pharmacies, qui la collent en vue : le code mène au site. Elle utilise l'adresse saisie dans *Paramètres → Adresse du site*. À imprimer seulement une fois le domaine définitif en ligne.
 - Gestion des dentistes, des sponsors (logo, période du contrat, statistiques), des messages, de la liste de l'Ordre (import CSV ou Excel), des jours fériés, des paramètres et des sauvegardes
 
 ## Les deux modes
@@ -50,6 +51,7 @@ js/store.js           accès aux données (démo / Supabase)
 js/public.js          page publique
 js/admin.js           espace bureau
 js/poster.js          générateur d'affiche
+js/vendor/qrcode.js   générateur de codes QR (Kazuhiko Arase, licence MIT)
 js/dates.js           jours de garde, périodes, dates FR/AR
 js/i18n.js            textes FR/AR et conseils
 js/seed.js            données de démonstration

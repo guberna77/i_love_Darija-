@@ -9,6 +9,11 @@ Un site web unique, en français et en arabe :
 - **Pour le bureau** : le planning de l'année en une page, une permutation en un clic et l'**affiche générée automatiquement**, prête à partager sur WhatsApp, Facebook et Instagram.
 - **Pour les finances du syndicat** : une bannière de sponsors sur toutes les pages et sur l'affiche, avec des statistiques d'affichages et de clics à présenter aux sponsors.
 
+## Diffusion : un code QR dans les cliniques et les pharmacies
+Une affichette avec un code QR est imprimée et remise aux cliniques et aux pharmacies de la zone, qui la collent bien en vue. Toute personne qui cherche un dentiste en urgence scanne le code et arrive directement sur le dentiste de garde du jour. L'affichette se génère dans l'espace bureau (onglet « Affichette QR »).
+
+Elle n'est imprimée qu'une fois le nom de domaine acheté. L'adresse ne doit plus changer ensuite : un code déjà collé doit toujours mener au site.
+
 ## Pourquoi un site web plutôt qu'une application à télécharger ?
 | | Site web (proposé) | Application Play Store / App Store |
 |---|---|---|
@@ -26,6 +31,7 @@ Un patient en urgence cherche une réponse **tout de suite**. Il n'installera pa
 | Nom de domaine `.ma` (ex. `garde-dentaire-souss.ma`, `smds.ma`, selon disponibilité) | ~150 à 300 MAD/an selon le registraire marocain |
 | Hébergement du site (Cloudflare Pages / Netlify / GitHub Pages) | 0 MAD |
 | Base de données et comptes du bureau (Supabase, offre gratuite) | 0 MAD |
+| Impression des affichettes QR | selon le nombre et l'imprimeur (non chiffré) |
 | **Total** | **~150 à 300 MAD par an** |
 
 Options futures, non nécessaires au départ :
@@ -44,4 +50,5 @@ Un seul sponsor couvre largement le coût annuel.
 1. Validation par le bureau, puis choix et achat du nom de domaine
 2. Mise en ligne, avec création des comptes des membres du bureau autorisés
 3. Saisie des volontaires et du planning 2027, import de la liste des inscrits
-4. Annonce aux confrères et au public : affiche et lien sur Facebook
+4. Impression des affichettes QR et distribution aux cliniques et pharmacies
+5. Annonce aux confrères et au public : affiche et lien sur Facebook

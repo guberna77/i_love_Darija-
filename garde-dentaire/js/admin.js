@@ -403,7 +403,34 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
 
-  const VIEWS = { dash: vDash, planning: vPlanning, poster: vPoster, dentists: vDentists, sponsors: vSponsors, inbox: vInbox, registry: vRegistry, holidays: vHolidays, settings: vSettings };
+  /* ---------- Affichette QR (cliniques et pharmacies) ---------- */
+  function siteFullUrl() {
+    const raw = (D.settings.siteUrl || "").trim();
+    if (!raw) return location.href.split("#")[0];
+    return /^https?:\/\//.test(raw) ? raw : "https://" + raw;
+  }
+  async function vQr() {
+    const url = siteFullUrl();
+    view().innerHTML = `<div class="poster-wrap">
+      <section class="card form">
+        <h2>Affichette QR</h2>
+        <p class="muted">À imprimer et à remettre aux cliniques et aux pharmacies, qui la collent bien en vue. En scannant le code, le patient arrive directement sur le dentiste de garde du jour.</p>
+        <div class="alert">Le code mène à : <b>${esc(url)}</b><br>Imprimez seulement quand ce nom de domaine est acheté et le site en ligne. Ne changez plus jamais d'adresse ensuite : les affichettes déjà collées ne fonctionneraient plus.</div>
+        <p class="muted tiny">L'adresse se règle dans Paramètres → Adresse du site.</p>
+        <div class="row"><button class="btn btn-primary" id="qShare">Partager</button><button class="btn btn-outline" id="qDl">Télécharger PNG</button></div>
+        <p class="tiny muted">Format A6 (10,5 × 14,8 cm) à 300 dpi. Il s'imprime aussi très bien en A5. Testez le code avec un téléphone avant d'imprimer en série.</p>
+      </section>
+      <section class="card"><canvas id="posterCanvas"></canvas></section></div>`;
+    await Poster.renderSticker($("#posterCanvas"), { settings: D.settings, url });
+    $("#qDl").onclick = () => { const a = document.createElement("a"); a.download = "affichette-qr-dentiste-de-garde.png"; a.href = $("#posterCanvas").toDataURL("image/png"); a.click(); };
+    $("#qShare").onclick = () => $("#posterCanvas").toBlob(async (blob) => {
+      const file = new File([blob], "affichette-qr-dentiste-de-garde.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch (e) {} }
+      else { $("#qDl").click(); toast("Image téléchargée"); }
+    });
+  }
+
+  const VIEWS = { dash: vDash, planning: vPlanning, poster: vPoster, dentists: vDentists, sponsors: vSponsors, inbox: vInbox, registry: vRegistry, holidays: vHolidays, qr: vQr, settings: vSettings };
   function go(v) {
     current = v; document.querySelectorAll("#adminNav button").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
     VIEWS[v](); window.scrollTo(0, 0);
