@@ -1,0 +1,10 @@
+{
+  "name": "Dentiste de garde — Souss",
+  "short_name": "Garde dentaire",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#38249a",
+  "theme_color": "#38249a",
+  "lang": "fr",
+  "icons": [{ "src": "assets/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }]
+}

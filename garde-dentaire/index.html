@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dentiste de garde Souss</title>
+  <meta name="description" content="Dentiste de garde à Agadir, Inezgane et Ben Sergao — samedi, dimanche et jours fériés. Syndicat des Médecins Dentistes du Souss.">
+  <meta name="theme-color" content="#38249a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icone-512.png">
+  <link rel="apple-touch-icon" href="assets/icone-512.png">
+  <meta property="og:title" content="Dentiste de garde — Souss">
+  <meta property="og:description" content="Qui est le dentiste de garde ce week-end ? Appel direct, itinéraire, conseils.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ================= PAGE PUBLIQUE ================= -->
+  <div id="public">
+    <header class="top">
+      <img class="top-logo" src="assets/logo-blanc.png" alt="Syndicat des Médecins Dentistes du Souss">
+      <button class="lang" id="langBtn" type="button">العربية</button>
+    </header>
+
+    <main class="wrap">
+      <section class="hero" aria-live="polite">
+        <p class="eyebrow" id="heroLabel"></p>
+        <h1 id="heroTitle" data-t="title"></h1>
+        <p class="when" id="heroWhen"></p>
+        <div id="heroDentists"></div>
+        <a class="btn btn-emergency" id="callEmergency" href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          <span><small data-t="emergencyLine"></small><strong id="emergencyNum"></strong></span>
+        </a>
+        <dl class="facts">
+          <div><dt data-t="hoursLabel"></dt><dd id="hoursTxt"></dd></div>
+          <div><dt data-t="zoneLabel"></dt><dd id="zoneTxt"></dd></div>
+        </dl>
+        <p class="vital" data-t="vital"></p>
+      </section>
+
+      <section class="card">
+        <h2 data-t="upcoming"></h2>
+        <ol class="upcoming" id="upcoming"></ol>
+      </section>
+
+      <section class="card">
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab on" data-tab="advice" data-t="tabsAdvice"></button>
+          <button role="tab" class="tab" data-tab="hygiene" data-t="tabsHygiene"></button>
+          <button role="tab" class="tab" data-tab="charlatans" data-t="tabsCharlatans"></button>
+        </div>
+        <div id="adviceList" class="advice"></div>
+      </section>
+
+      <section class="card" id="verify">
+        <h2 data-t="verifyTitle"></h2>
+        <p class="muted" data-t="verifyIntro"></p>
+        <input id="verifyInput" type="search" autocomplete="off" data-tp="verifyPlaceholder">
+        <ul id="verifyResults" class="results"></ul>
+        <p class="tiny muted" data-t="verifyNote"></p>
+      </section>
+
+      <section class="card">
+        <h2 data-t="reportTitle"></h2>
+        <p class="muted" data-t="reportIntro"></p>
+        <form id="reportForm" class="form">
+          <label><span data-t="reportWho"></span><input name="who" required></label>
+          <label><span data-t="reportWhere"></span><input name="where" required></label>
+          <label><span data-t="reportWhat"></span><textarea name="what" rows="3" required></textarea></label>
+          <label><span data-t="reportContact"></span><input name="contact" type="tel"></label>
+          <button class="btn btn-primary" data-t="send"></button>
+          <p class="form-msg" role="status"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2 data-t="volunteerTitle"></h2>
+        <p class="muted" data-t="volunteerIntro"></p>
+        <form id="volunteerForm" class="form">
+          <label><span data-t="vName"></span><input name="name" required></label>
+          <label><span data-t="vPhone"></span><input name="phone" type="tel" required></label>
+          <label><span data-t="vDates"></span><input name="dates" required></label>
+          <label><span data-t="vMsg"></span><textarea name="message" rows="2"></textarea></label>
+          <button class="btn btn-primary" data-t="send"></button>
+          <p class="form-msg" role="status"></p>
+        </form>
+      </section>
+
+      <footer class="foot">
+        <p class="tiny muted" data-t="install"></p>
+        <p><span data-t="syndicate"></span> · <a id="fbLink" target="_blank" rel="noopener">Facebook</a> · <a id="igLink" target="_blank" rel="noopener">Instagram</a></p>
+        <p><a href="#admin" class="muted" data-t="admin"></a></p>
+      </footer>
+    </main>
+
+    <aside class="sponsor-bar" id="sponsorBar" hidden>
+      <span class="sponsor-tag" data-t="sponsor"></span>
+      <a id="sponsorLink" target="_blank" rel="noopener sponsored"></a>
+    </aside>
+  </div>
+
+  <!-- ================= ESPACE BUREAU ================= -->
+  <div id="admin" hidden>
+    <header class="top top-admin">
+      <img class="top-symbol" src="assets/symbole-blanc.png" alt="">
+      <strong>Espace bureau</strong>
+      <span class="pill" id="modePill"></span>
+      <a href="#" class="lang">Page publique</a>
+    </header>
+
+    <main class="wrap wide" id="loginBox" hidden>
+      <section class="card login">
+        <h2>Connexion du bureau</h2>
+        <form id="loginForm" class="form">
+          <label id="emailRow" hidden><span>E-mail</span><input name="email" type="email" autocomplete="username"></label>
+          <label><span id="pwLabel">Code d'accès</span><input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="btn btn-primary">Se connecter</button>
+          <p class="form-msg" role="status"></p>
+          <p class="tiny muted" id="loginHint"></p>
+        </form>
+      </section>
+    </main>
+
+    <main class="wrap wide" id="adminApp" hidden>
+      <nav class="admin-nav" id="adminNav">
+        <button data-view="dash" class="on">Tableau de bord</button>
+        <button data-view="planning">Planning</button>
+        <button data-view="poster">Affiche</button>
+        <button data-view="dentists">Dentistes</button>
+        <button data-view="sponsors">Sponsors</button>
+        <button data-view="inbox">Messages <span class="badge" id="inboxBadge" hidden></span></button>
+        <button data-view="registry">Liste de l'Ordre</button>
+        <button data-view="holidays">Jours fériés</button>
+        <button data-view="settings">Paramètres</button>
+        <button id="logoutBtn" type="button">Déconnexion</button>
+      </nav>
+      <div id="view"></div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/dates.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/poster.js"></script>
+  <script src="js/public.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
